@@ -25,8 +25,7 @@ import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.foundation.shape.RectangleShape
-import androidx.compose.foundation.shape.RectangleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
@@ -266,7 +265,7 @@ private fun ConnectButton(phase: Phase, onClick: () -> Unit) {
     Box(
         Modifier
             .size(150.dp)
-            .border(1.dp, colors.onSurface, RectangleShape)
+            .border(1.dp, colors.onSurface, RoundedCornerShape(0.dp))
             .background(if (connected) colors.onSurface else Color.Transparent)
             .clickable(enabled = phase != Phase.DISCONNECTING, onClick = onClick),
         contentAlignment = Alignment.Center,
@@ -513,7 +512,7 @@ fun SearchField(value: String, onValueChange: (String) -> Unit) {
             Text("/ search countries, capitals, codes", style = MaterialTheme.typography.bodySmall)
         },
         singleLine = true,
-        shape = RectangleShape,
+        shape = RoundedCornerShape(0.dp),
         textStyle = MaterialTheme.typography.bodyMedium,
         colors = monoFieldColors(),
     )
@@ -540,7 +539,7 @@ fun LabeledField(
             modifier = Modifier.fillMaxWidth(),
             singleLine = true,
             placeholder = { Text(placeholder, style = MaterialTheme.typography.bodySmall) },
-            shape = RectangleShape,
+            shape = RoundedCornerShape(0.dp),
             textStyle = MaterialTheme.typography.bodyMedium,
             colors = monoFieldColors(),
         )
@@ -560,7 +559,7 @@ fun MonoTextField(
         modifier = Modifier.fillMaxWidth(),
         placeholder = { Text(placeholder, style = MaterialTheme.typography.bodySmall) },
         minLines = minLines,
-        shape = RectangleShape,
+        shape = RoundedCornerShape(0.dp),
         textStyle = MaterialTheme.typography.bodySmall,
         colors = monoFieldColors(),
     )
