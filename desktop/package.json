@@ -48,6 +48,6 @@
       "allowToChangeInstallationDirectory": true
     },
     "mac": { "target": "dmg", "category": "public.app-category.utilities" },
-    "linux": { "target": ["AppImage", "deb"], "category": "Network" }
+    "linux": { "target": ["AppImage", "deb"], "category": "Network", "executableName": "openvpn" }
   }
 }
