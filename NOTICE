@@ -1,0 +1,12 @@
+openvpn
+=======
+
+This project is an independent, unaffiliated open-source VPN client.
+"OpenVPN" is a trademark of OpenVPN Inc. This project is not produced,
+endorsed, sponsored or supported by OpenVPN Inc., and any name similarity is
+descriptive of the protocol family, not an claim of affiliation.
+
+WireGuard is a registered trademark of Jason A. Donenfeld.
+
+Country metadata is derived from the public REST Countries dataset
+(https://restcountries.com), licensed under the Mozilla Public License 2.0.

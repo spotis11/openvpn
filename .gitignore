@@ -1,0 +1,29 @@
+# node
+node_modules/
+npm-debug.log*
+dist/
+out/
+*.tgz
+
+# android / gradle
+.gradle/
+android/build/
+android/app/build/
+android/local.properties
+*.apk
+*.aab
+*.keystore
+!android/app/debug.keystore
+
+# desktop builds
+desktop/release/
+desktop/*.dmg
+desktop/*.exe
+desktop/*.AppImage
+
+# os / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
