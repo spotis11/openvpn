@@ -68,7 +68,7 @@ jobs:
           node-version: 24
       - name: Install desktop dependencies
         working-directory: desktop
-        run: npm install --no-audit --no-fund
+        run: npm install --ignore-scripts --no-audit --no-fund
       - name: Build installers
         working-directory: desktop
         run: npm run ${{ matrix.script }}
