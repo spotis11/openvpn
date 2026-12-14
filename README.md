@@ -1,6 +1,7 @@
 # openvpn
 
 A monochrome, open-source VPN client for **Windows, macOS, Linux and Android**.
+Pixel shield, terminal-grade UI, zero color noise.
 
 ```
   ██████
@@ -13,37 +14,62 @@ A monochrome, open-source VPN client for **Windows, macOS, Linux and Android**.
   ██████
 ```
 
-- Pixel-shield identity, terminal-grade UI, zero color noise.
-- One shared country catalog (all ISO 3166 countries) across every platform.
-- Pluggable tunnel engines: WireGuard, OpenVPN and a safe demo mode.
-- Native Android `VpnService`, Electron desktop shell for Windows/macOS/Linux.
+> **Status: v0.1.0 developer preview.** The UI, country catalog, profile
+> handling and connection control plane are complete. Production tunneling
+> needs a gateway you operate or trust, plus a native packet engine on Android
+> (see the roadmap below). No VPN servers are included.
 
-> **Status:** v0.1.0 is a developer preview. The UI and connection control
-> plane are complete; production tunneling requires a gateway you operate or
-> trust, and the native engine integration described in `docs/architecture.md`.
+## Platforms
+
+| Platform | Shell | State |
+| --- | --- | --- |
+| Windows / macOS / Linux | Electron + system WireGuard/OpenVPN | UI + live tunneling when the system tools and a gateway are configured |
+| Android 8+ | Kotlin + Jetpack Compose + `VpnService` | UI + service lifecycle; demo engine only in v0.1 |
+| Web preview | renderer only | Runs the desktop UI with a simulated API |
+
+## Features
+
+- All **249** ISO 3166 countries and territories, searchable by name, capital,
+  region or code.
+- Monochrome design system: pixel shield, 1px rules, monospace type, dark mode.
+- Pluggable tunnel engines behind one connection state machine.
+- WireGuard `.conf` parsing with validation and secret redaction.
+- Local-only profiles and gateways. No accounts, analytics or telemetry.
+- Reproducible brand and country assets generated from text grids.
 
 ## Quick start
 
 ```bash
-# desktop (Windows/macOS/Linux)
+# desktop (needs Node 22+)
 cd desktop && npm install && npm start
 
-# android
-cd android && ./gradlew assembleDebug
+# android (needs JDK 17 + Android SDK, or Android Studio)
+cd android && gradle assembleDebug
+
+# shared core tests
+node --test core/test
 ```
 
 ## Repository layout
 
 | Path | What it is |
 | --- | --- |
-| `core/` | Shared TypeScript model: countries, gateways, profiles, state machine |
+| `core/` | Shared ESM model: countries, gateways, profiles, state machine, tests |
 | `desktop/` | Electron app for Windows, macOS and Linux |
-| `android/` | Kotlin + Jetpack Compose app with a native `VpnService` |
+| `android/` | Kotlin + Compose app with a foreground `VpnService` |
 | `data/` | Single source of truth for countries and example gateways |
-| `brand/` | Pixel shield, wordmark, design tokens |
-| `scripts/` | Code generators and the country-data fetcher |
-| `docs/` | Architecture, build and privacy notes |
+| `brand/` | Pixel shield, wordmark, lockup and design tokens |
+| `scripts/` | Country fetcher, catalog and brand generators |
+| `docs/` | Architecture, build, privacy and design notes |
+
+## Roadmap
+
+- Android: WireGuard/OpenVPN packet engine behind `OpenVpnService.startEngine()`.
+- Desktop: live throughput and latency from the engine instead of placeholder
+  stats; signed installers.
+- Shared: gateway health checks, latency-based selection, split tunneling.
 
 ## License
 
-MIT. See [LICENSE](LICENSE) and [NOTICE](NOTICE).
+MIT. See [LICENSE](LICENSE) and [NOTICE](NOTICE). This project is independent and
+not affiliated with OpenVPN Inc.

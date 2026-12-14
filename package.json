@@ -1,0 +1,17 @@
+{
+  "name": "openvpn",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Monochrome VPN client for Windows, macOS, Linux and Android",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test core/test",
+    "test:desktop": "node --test desktop/test",
+    "catalog": "node scripts/make-catalogs.mjs",
+    "brand": "node scripts/make-brand.mjs",
+    "desktop": "npm --prefix desktop start"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
