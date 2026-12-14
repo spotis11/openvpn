@@ -33,6 +33,7 @@ Pixel shield, terminal-grade UI, zero color noise.
   region or code.
 - Monochrome design system: pixel shield, 1px rules, monospace type, dark mode.
 - Pluggable tunnel engines behind one connection state machine.
+- Desktop installers for Windows (NSIS), macOS (DMG), Linux (AppImage + DEB).
 - WireGuard `.conf` parsing with validation and secret redaction.
 - Local-only profiles and gateways. No accounts, analytics or telemetry.
 - Reproducible brand and country assets generated from text grids.

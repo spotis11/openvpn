@@ -11,7 +11,8 @@ First developer preview.
   redaction, connection state machine, formatting helpers, 16 unit tests.
 - Desktop: Electron shell for Windows/macOS/Linux with the monochrome
   opencode-inspired UI, all-country search, session log, settings, gateway and
-  profile management, plus demo/WireGuard/OpenVPN tunnel engines.
+  profile management, plus demo/WireGuard/OpenVPN tunnel engines. Packages as
+  NSIS (Windows), DMG (macOS) and AppImage/DEB (Linux).
 - Android: Kotlin + Jetpack Compose app with the same monochrome language,
   country picker, session log, foreground `VpnService`, session bus and local
   profile/gateway storage (demo engine in this release).
