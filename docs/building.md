@@ -36,17 +36,7 @@ node scripts/make-brand.mjs     # regenerate the pixel identity
 
 ## CI
 
-`ci/ci.yml` runs the core and desktop tests on Node, then builds the Android
-debug APK with Gradle and uploads it as an artifact. `ci/release.yml` attaches
-the APK and a web preview to a published GitHub release.
-
-GitHub only accepts updates to `.github/workflows` from a token with the
-`workflow` scope; the current token does not have it, so the definitions live in
-`ci/`. Enable them with:
-
-```bash
-gh auth refresh -h github.com -s workflow
-mkdir -p .github/workflows
-cp ci/ci.yml ci/release.yml .github/workflows/
-git add .github/workflows && git commit -m "ci: enable workflows" && git push
-```
+`.github/workflows/ci.yml` runs the core and desktop tests on Node, builds the
+Android debug APK, and packages the desktop installers (NSIS, DMG, AppImage,
+DEB) on a Windows/macOS/Linux matrix. `.github/workflows/release.yml` builds the
+same artifacts and attaches them to a published GitHub release.

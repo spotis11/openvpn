@@ -5,15 +5,21 @@
   "private": true,
   "type": "module",
   "description": "openvpn desktop client for Windows, macOS and Linux",
+  "author": "openvpn contributors <244527415+spotis11@users.noreply.github.com>",
+  "homepage": "https://github.com/spotis11/openvpn",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/spotis11/openvpn.git"
+  },
   "main": "main.js",
   "scripts": {
     "start": "electron .",
     "test": "node --test",
     "pack": "electron-builder --dir",
-    "dist": "electron-builder",
-    "dist:win": "electron-builder --win",
-    "dist:mac": "electron-builder --mac",
-    "dist:linux": "electron-builder --linux"
+    "dist": "electron-builder --publish never",
+    "dist:win": "electron-builder --win --publish never",
+    "dist:mac": "electron-builder --mac --publish never",
+    "dist:linux": "electron-builder --linux --publish never"
   },
   "dependencies": {
     "@openvpn/core": "file:../core"
@@ -26,7 +32,8 @@
     "appId": "dev.openvpn.desktop",
     "productName": "openvpn",
     "directories": {
-      "output": "release"
+      "output": "release",
+      "buildResources": "build"
     },
     "files": [
       "main.js",
@@ -36,6 +43,10 @@
       "node_modules/@openvpn/core/**/*"
     ],
     "win": { "target": "nsis" },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    },
     "mac": { "target": "dmg", "category": "public.app-category.utilities" },
     "linux": { "target": ["AppImage", "deb"], "category": "Network" }
   }
