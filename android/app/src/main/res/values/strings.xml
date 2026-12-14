@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">openvpn</string>
+    <string name="notification_channel">VPN session</string>
+    <string name="notification_channel_description">Shows the active tunnel state.</string>
+    <string name="notification_title">openvpn</string>
+    <string name="notification_disconnect">disconnect</string>
+</resources>
