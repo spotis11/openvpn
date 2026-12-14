@@ -22,40 +22,36 @@ const banner = (comment = "//") =>
 
 /* ------------------------------------------------------------------- core */
 
-const tsCountryFields = `export interface Country {
-  /** ISO 3166-1 alpha-2, e.g. "DE" */
-  code: string;
-  /** ISO 3166-1 alpha-3, e.g. "DEU" */
-  code3: string;
-  name: string;
-  /** Emoji flag, derived from the ISO code. */
-  flag: string;
-  region: string;
-  subregion: string;
-  capital: string;
-}
-`;
+write("core/src/countries.js", `${banner()}
+/**
+ * @typedef {Object} Country
+ * @property {string} code   ISO 3166-1 alpha-2, e.g. "DE"
+ * @property {string} code3  ISO 3166-1 alpha-3, e.g. "DEU"
+ * @property {string} name
+ * @property {string} flag   Emoji flag, derived from the ISO code.
+ * @property {string} region
+ * @property {string} subregion
+ * @property {string} capital
+ */
 
-write("core/src/countries.ts", `${banner()}${tsCountryFields}
-export const COUNTRIES: Country[] = ${JSON.stringify(countries.map((c) => ({
-  code: c.code, code3: c.code3, name: c.name, flag: c.flag, region: c.region, subregion: c.subregion, capital: c.capital,
-})), null, 2)};
+/** @type {Country[]} */
+export const COUNTRIES = ${JSON.stringify(countries, null, 2)};
 `);
 
-write("core/src/gateways.ts", `${banner()}
-export type Protocol = "wireguard" | "openvpn";
+write("core/src/gateways.js", `${banner()}
+/**
+ * @typedef {"wireguard" | "openvpn"} Protocol
+ * @typedef {Object} Gateway
+ * @property {string} country ISO alpha-2 of the country the exit node is in.
+ * @property {string} city
+ * @property {string} host
+ * @property {number} port
+ * @property {Protocol} protocol
+ * @property {string} publicKey
+ */
 
-export interface Gateway {
-  /** ISO alpha-2 of the country the exit node is in. */
-  country: string;
-  city: string;
-  host: string;
-  port: number;
-  protocol: Protocol;
-  publicKey: string;
-}
-
-export const EXAMPLE_GATEWAYS: Gateway[] = ${JSON.stringify(gateways, null, 2)};
+/** @type {Gateway[]} */
+export const EXAMPLE_GATEWAYS = ${JSON.stringify(gateways, null, 2)};
 `);
 
 /* ---------------------------------------------------------------- desktop */

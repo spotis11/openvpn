@@ -1,0 +1,15 @@
+{
+  "name": "@openvpn/core",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Shared country catalog, profile parsing and connection state machine.",
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "scripts": {
+    "test": "node --test",
+    "test:watch": "node --test --watch"
+  },
+  "license": "MIT"
+}
