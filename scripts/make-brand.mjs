@@ -69,7 +69,6 @@ for (let y = 0; y < H; y++) {
 }
 
 const shieldSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W * PX} ${H * PX}" width="${W * PX}" height="${H * PX}" shape-rendering="crispEdges" role="img" aria-label="openvpn shield">
-<rect width="100%" height="100%" fill="${COLORS.paper}"/>
 ${shield}
 </svg>
 `;

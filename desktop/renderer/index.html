@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self' data:;">
+  <title>openvpn</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="titlebar">
+    <div class="brand">
+      <img class="brand-shield" src="assets/shield.svg" alt="">
+      <span class="wordmark"><span class="wordmark-open">open</span><span class="wordmark-vpn">vpn</span></span>
+      <span class="brand-path">~/desktop</span>
+    </div>
+    <div class="titlebar-meta">
+      <span class="chip" id="mode-chip">demo</span>
+      <span class="status-chip" id="header-status" data-state="disconnected">
+        <span class="dot" aria-hidden="true"></span>
+        <span id="header-status-label">disconnected</span>
+      </span>
+      <button class="icon-button" id="settings-button" aria-label="open settings" title="settings (s)">[s]</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="panel connection" aria-label="Connection">
+      <div class="panel-head">
+        <span class="eyebrow">connection</span>
+        <span class="eyebrow" id="session-clock">0:00</span>
+      </div>
+
+      <button id="connect-button" class="connect" data-state="disconnected" aria-pressed="false" aria-label="connect">
+        <img class="connect-shield" src="assets/shield.svg" alt="">
+        <span class="connect-label" id="connect-label">connect</span>
+      </button>
+
+      <div class="connection-copy">
+        <h1 id="connection-state">disconnected</h1>
+        <p id="connection-detail">select a location, then connect</p>
+      </div>
+
+      <dl class="stats">
+        <div><dt>download</dt><dd id="stat-rx">0 B</dd></div>
+        <div><dt>upload</dt><dd id="stat-tx">0 B</dd></div>
+        <div><dt>latency</dt><dd id="stat-latency">–</dd></div>
+      </dl>
+
+      <div class="panel-head log-head">
+        <span class="eyebrow">session log</span>
+        <button id="clear-log" class="link-button" type="button">clear</button>
+      </div>
+      <ol id="log" class="log" aria-live="polite"></ol>
+
+      <footer class="connection-foot">
+        <span id="version">v0.1.0</span>
+        <span id="platform">desktop</span>
+      </footer>
+    </section>
+
+    <section class="panel locations" aria-label="Locations">
+      <div class="locations-head">
+        <label class="search" for="search">
+          <span class="search-prefix" aria-hidden="true">/</span>
+          <input id="search" type="search" placeholder="search locations…" autocomplete="off" spellcheck="false" aria-label="Search locations">
+          <kbd>ctrl k</kbd>
+        </label>
+        <select id="region" aria-label="Filter by region">
+          <option value="all">all regions</option>
+        </select>
+      </div>
+
+      <div class="locations-meta">
+        <span id="results-count">– locations</span>
+        <span class="legend"><span aria-hidden="true">●</span> gateway <span aria-hidden="true">○</span> demo</span>
+      </div>
+
+      <ul id="country-list" class="country-list" role="listbox" aria-label="Locations" tabindex="0"></ul>
+
+      <footer class="locations-foot">
+        <span>↑↓ navigate · ↵ connect</span>
+        <span id="selected-code">–</span>
+      </footer>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" hidden></div>
+
+  <dialog id="settings-dialog" class="settings">
+    <div class="settings-form">
+      <header class="settings-head">
+        <h2>settings</h2>
+        <button type="button" class="icon-button" id="settings-close" aria-label="close settings">[x]</button>
+      </header>
+      <div class="settings-body">
+        <fieldset>
+          <legend>connection mode</legend>
+          <div class="segmented" id="mode-segmented" role="group" aria-label="connection mode">
+            <button type="button" data-mode="demo" aria-pressed="true">demo</button>
+            <button type="button" data-mode="live" aria-pressed="false">live</button>
+          </div>
+          <p class="hint">demo simulates a session and forwards nothing. live dials your own gateway using WireGuard or OpenVPN installed on this machine.</p>
+        </fieldset>
+
+        <fieldset>
+          <legend>gateway · <span id="gateway-country">–</span></legend>
+          <div class="field-grid">
+            <label class="field field-wide">host<input id="gateway-host" placeholder="vpn.example.com" spellcheck="false"></label>
+            <label class="field">port<input id="gateway-port" type="number" min="1" max="65535" value="51820"></label>
+            <label class="field">protocol
+              <select id="gateway-protocol">
+                <option value="wireguard">wireguard</option>
+                <option value="openvpn">openvpn</option>
+              </select>
+            </label>
+            <label class="field">city<input id="gateway-city" placeholder="optional"></label>
+          </div>
+          <div class="row">
+            <button type="button" class="button" id="gateway-save">save gateway</button>
+            <button type="button" class="button ghost" id="gateway-remove">remove</button>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>WireGuard profile</legend>
+          <p class="hint" id="wg-summary">not configured</p>
+          <textarea id="wg-text" rows="4" placeholder="paste a WireGuard .conf to replace the stored profile…" spellcheck="false"></textarea>
+          <div class="row">
+            <button type="button" class="button" id="wg-save">save</button>
+            <button type="button" class="button ghost" id="wg-import">import file…</button>
+            <button type="button" class="button ghost" id="wg-clear">clear</button>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>OpenVPN profile</legend>
+          <p class="hint" id="ovpn-summary">not configured</p>
+          <textarea id="ovpn-text" rows="4" placeholder="paste a client .ovpn to replace the stored profile…" spellcheck="false"></textarea>
+          <div class="row">
+            <button type="button" class="button" id="ovpn-save">save</button>
+            <button type="button" class="button ghost" id="ovpn-import">import file…</button>
+            <button type="button" class="button ghost" id="ovpn-clear">clear</button>
+          </div>
+        </fieldset>
+
+        <p class="hint">profiles are stored locally in the app data directory with owner-only permissions. stored keys are never sent to the renderer; only redacted summaries are shown.</p>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="countries.js"></script>
+  <script src="gateways.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

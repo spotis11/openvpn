@@ -56,11 +56,13 @@ export const EXAMPLE_GATEWAYS = ${JSON.stringify(gateways, null, 2)};
 
 /* ---------------------------------------------------------------- desktop */
 
+// The Electron renderer is sandboxed and loaded from file://, so it uses
+// classic scripts and globals instead of ES modules.
 write("desktop/renderer/countries.js", `${banner()}
-export const COUNTRIES = ${JSON.stringify(countries, null, 2)};
+window.OPENVPN_COUNTRIES = ${JSON.stringify(countries, null, 2)};
 `);
 write("desktop/renderer/gateways.js", `${banner()}
-export const EXAMPLE_GATEWAYS = ${JSON.stringify(gateways, null, 2)};
+window.OPENVPN_EXAMPLE_GATEWAYS = ${JSON.stringify(gateways, null, 2)};
 `);
 
 /* ---------------------------------------------------------------- android */

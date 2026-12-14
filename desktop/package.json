@@ -1,0 +1,42 @@
+{
+  "name": "@openvpn/desktop",
+  "productName": "openvpn",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "openvpn desktop client for Windows, macOS and Linux",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test",
+    "pack": "electron-builder --dir",
+    "dist": "electron-builder",
+    "dist:win": "electron-builder --win",
+    "dist:mac": "electron-builder --mac",
+    "dist:linux": "electron-builder --linux"
+  },
+  "dependencies": {
+    "@openvpn/core": "file:../core"
+  },
+  "devDependencies": {
+    "electron": "^37.2.0",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "dev.openvpn.desktop",
+    "productName": "openvpn",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "main.js",
+      "preload.cjs",
+      "renderer/**/*",
+      "tunnel/**/*",
+      "node_modules/@openvpn/core/**/*"
+    ],
+    "win": { "target": "nsis" },
+    "mac": { "target": "dmg", "category": "public.app-category.utilities" },
+    "linux": { "target": ["AppImage", "deb"], "category": "Network" }
+  }
+}
