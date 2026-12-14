@@ -1,5 +1,5 @@
 {
-  "name": "@openvpn/desktop",
+  "name": "openvpn-desktop",
   "productName": "openvpn",
   "version": "0.1.0",
   "private": true,
