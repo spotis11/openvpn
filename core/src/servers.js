@@ -75,7 +75,7 @@ export function resolveGateway(countryCode, { gateways = EXAMPLE_GATEWAYS, mode 
   if (mode === "demo") {
     return {
       country: country.code,
-      city: `demo · ${country.name}`,
+      city: "demo exit",
       host: "demo.invalid",
       port: 0,
       protocol: "wireguard",
