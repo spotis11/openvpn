@@ -12,12 +12,12 @@ data class Gateway(
 )
 
 val EXAMPLE_GATEWAYS: List<Gateway> = listOf(
-    Gateway("US", "New York", "us-nyc.gateway.example", "51820", "wireguard", "REPLACE_WITH_YOUR_GATEWAY_PUBLIC_KEY"),
-    Gateway("DE", "Frankfurt", "de-fra.gateway.example", "51820", "wireguard", "REPLACE_WITH_YOUR_GATEWAY_PUBLIC_KEY"),
-    Gateway("NL", "Amsterdam", "nl-ams.gateway.example", "1194", "openvpn", ""),
-    Gateway("JP", "Tokyo", "jp-tyo.gateway.example", "51820", "wireguard", "REPLACE_WITH_YOUR_GATEWAY_PUBLIC_KEY"),
-    Gateway("SG", "Singapore", "sg-sin.gateway.example", "51820", "wireguard", "REPLACE_WITH_YOUR_GATEWAY_PUBLIC_KEY"),
-    Gateway("BR", "São Paulo", "br-sao.gateway.example", "1194", "openvpn", ""),
-    Gateway("ZA", "Johannesburg", "za-jnb.gateway.example", "51820", "wireguard", "REPLACE_WITH_YOUR_GATEWAY_PUBLIC_KEY"),
-    Gateway("AU", "Sydney", "au-syd.gateway.example", "51820", "wireguard", "REPLACE_WITH_YOUR_GATEWAY_PUBLIC_KEY"),
+    Gateway("US", "New York", "us-nyc.gateway.example", 51820, "wireguard", "REPLACE_WITH_YOUR_GATEWAY_PUBLIC_KEY"),
+    Gateway("DE", "Frankfurt", "de-fra.gateway.example", 51820, "wireguard", "REPLACE_WITH_YOUR_GATEWAY_PUBLIC_KEY"),
+    Gateway("NL", "Amsterdam", "nl-ams.gateway.example", 1194, "openvpn", ""),
+    Gateway("JP", "Tokyo", "jp-tyo.gateway.example", 51820, "wireguard", "REPLACE_WITH_YOUR_GATEWAY_PUBLIC_KEY"),
+    Gateway("SG", "Singapore", "sg-sin.gateway.example", 51820, "wireguard", "REPLACE_WITH_YOUR_GATEWAY_PUBLIC_KEY"),
+    Gateway("BR", "São Paulo", "br-sao.gateway.example", 1194, "openvpn", ""),
+    Gateway("ZA", "Johannesburg", "za-jnb.gateway.example", 51820, "wireguard", "REPLACE_WITH_YOUR_GATEWAY_PUBLIC_KEY"),
+    Gateway("AU", "Sydney", "au-syd.gateway.example", 51820, "wireguard", "REPLACE_WITH_YOUR_GATEWAY_PUBLIC_KEY"),
 )

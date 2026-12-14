@@ -73,7 +73,7 @@ const kotlinCountries = countries
   .map((c) => `    Country(${[c.code, c.code3, c.name, c.flag, c.region, c.subregion, c.capital].map(ktString).join(", ")}),`)
   .join("\n");
 const kotlinGateways = gateways
-  .map((g) => `    Gateway(${[g.country, g.city, g.host, String(g.port), g.protocol, g.publicKey].map(ktString).join(", ")}),`)
+  .map((g) => `    Gateway(${ktString(g.country)}, ${ktString(g.city)}, ${ktString(g.host)}, ${g.port}, ${ktString(g.protocol)}, ${ktString(g.publicKey)}),`)
   .join("\n");
 
 write("android/app/src/main/java/io/openvpn/app/data/Countries.kt", `${banner()}
