@@ -1,8 +1,7 @@
+# openvpn
+
 <img width="2048" height="1152" alt="openvpn_opencode_cutout" src="https://github.com/user-attachments/assets/f0b08490-66fe-46ac-a6cb-4ce25b6fef91" />
 
-
-
-# openvpn
 
 A monochrome, open-source VPN client for **Windows, macOS, Linux and Android**.
 Pixel shield, terminal-grade UI, zero color noise.
