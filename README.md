@@ -1,18 +1,10 @@
+![Uploading openvpn_opencode_cutout.png…]()
+
+
 # openvpn
 
 A monochrome, open-source VPN client for **Windows, macOS, Linux and Android**.
 Pixel shield, terminal-grade UI, zero color noise.
-
-```
-  ██████
- ████████
-██░░░░░░██
-██░█░░█░██
-██░░██░░██     openvpn
-██░░██░░██     privacy, in grayscale.
- ██░░░░██
-  ██████
-```
 
 > **Status: v0.1.0 developer preview.** The UI, country catalog, profile
 > handling and connection control plane are complete. Production tunneling
